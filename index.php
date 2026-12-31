@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Test işlaş | Savol böyiça</title>
+    <title>Test işlaş | PHP Quiz Manager</title>
     <!-- Tailwind CSS 3 CDN (barqaror versiya) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide ikonlar kutubxonasi -->
