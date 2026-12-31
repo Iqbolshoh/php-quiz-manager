@@ -1,0 +1,2 @@
+# Plain PHP pages without an opening <?php tag are misdetected as Hack
+*.php linguist-language=PHP

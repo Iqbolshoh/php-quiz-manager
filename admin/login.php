@@ -22,7 +22,7 @@ $userPassword = '12345678';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Login | PHP Quiz Manager</title>
     <style>
         * {
             margin: 0;
