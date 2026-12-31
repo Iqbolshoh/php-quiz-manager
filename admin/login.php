@@ -1,16 +1,16 @@
 <?php
 session_start();
 
-if (isset($_SESSION['logined']) && $_SESSION['logined'] === true) {
+if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
     header("Location: ./index.php");
     exit;
 }
 
-if (empty($_SESSION['raqamcha'])) {
-    $_SESSION['raqamcha'] = substr(uniqid(), -5);
+if (empty($_SESSION['captcha'])) {
+    $_SESSION['captcha'] = substr(uniqid(), -5);
 }
 
-// standart Login Parol 
+// Default login credentials
 $userName = 'admin';
 $userPassword = '12345678';
 ?>
@@ -63,12 +63,12 @@ $userPassword = '12345678';
     <form action="" method="post">
         <input type="text" name="username" placeholder="Username">
         <input type="password" name="password" placeholder="Password">
-        <input type="text" name="raqamcha" placeholder="Raqamça" style="width: 50%;">
+        <input type="text" name="captcha" placeholder="Raqamça" style="width: 50%;">
         <p style="font-size: 28px;font-weight: bold;letter-spacing: 8px;transform: rotate(-3deg);user-select: none;-webkit-user-select: none;cursor: default;font-family: monospace; "
             oncopy="return false"
             oncut="return false"
             oncontextmenu="return false">
-            <?= $_SESSION['raqamcha'] ?>
+            <?= $_SESSION['captcha'] ?>
         </p>
         <button type="submit">Kirish</button>
     </form>
@@ -105,12 +105,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         exit;
     }
 
-    if (empty($_POST['raqamcha'])) {
+    if (empty($_POST['captcha'])) {
         echo "<p style='color:red'>Raqamça maydonini töldiring!</p>";
         exit;
     }
 
-    if ($_SESSION['raqamcha'] != $_POST['raqamcha']) {
+    if ($_SESSION['captcha'] != $_POST['captcha']) {
         echo "<p style='color:red'>Raqamça xato!</p>";
         exit;
     }
@@ -128,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         exit;
     }
 
-    $_SESSION['logined'] = true;
+    $_SESSION['logged_in'] = true;
     $_SESSION['username'] = $userName;
     header("Location: ./index.php");
     exit;

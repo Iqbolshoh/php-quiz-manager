@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $question = trim($_POST['question']);
     $variants = array_map('trim', $_POST['variants']);
     $correctIndex = (int) $_POST['correctIndex'];
-    $ball = (int) $_POST['ball'];
+    $points = (int) $_POST['points'];
 
     foreach ($tests as $index => $test) {
 
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'question' => $question,
                 'variants' => $variants,
                 'correctIndex' => $correctIndex,
-                'ball' => $ball
+                'points' => $points
             ];
 
             break;
@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <input type="hidden" name="id" value="<?= $editTest['id'] ?>">
 
-        <!-- Savol -->
+        <!-- Question -->
         <div>
             <label class="block mb-2 font-medium">
                 Savol
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 required><?= htmlspecialchars($editTest['question']) ?></textarea>
         </div>
 
-        <!-- Variantlar -->
+        <!-- Answer options -->
         <div>
 
             <div class="flex items-center justify-between mb-3">
@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         </div>
 
-        <!-- Töğri javob -->
+        <!-- Correct answer -->
         <div>
 
             <label class="block mb-2 font-medium">
@@ -156,7 +156,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         </div>
 
-        <!-- Ball -->
+        <!-- Points -->
         <div>
 
             <label class="block mb-2 font-medium">
@@ -165,14 +165,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <input
                 type="number"
-                name="ball"
+                name="points"
                 min="1"
-                value="<?= $editTest['ball'] ?>"
+                value="<?= $editTest['points'] ?>"
                 class="w-full border rounded-lg p-3">
 
         </div>
 
-        <!-- Tugmalar -->
+        <!-- Buttons -->
         <div class="flex gap-3">
 
             <button

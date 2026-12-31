@@ -7,7 +7,7 @@
             "High Transfer Markup Language"
         ],
         "correctIndex": 0,
-        "ball": 10
+        "points": 10
     },
     {
         "id": 6,
@@ -18,7 +18,7 @@
             "MySQL"
         ],
         "correctIndex": 0,
-        "ball": 10
+        "points": 10
     },
     {
         "id": 7,
@@ -29,7 +29,7 @@
             "Ikkalasida ham"
         ],
         "correctIndex": 2,
-        "ball": 15
+        "points": 15
     },
     {
         "id": 8,
@@ -41,7 +41,7 @@
             "Operatsion Tizim"
         ],
         "correctIndex": 0,
-        "ball": 20
+        "points": 20
     },
     {
         "id": 9,
@@ -52,6 +52,6 @@
             "MongoDB"
         ],
         "correctIndex": 0,
-        "ball": 15
+        "points": 15
     }
 ]

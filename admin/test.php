@@ -67,7 +67,7 @@
                         </td>
 
                         <td class="p-3 text-center">
-                            <?= $test['ball'] ?>
+                            <?= $test['points'] ?>
                         </td>
 
                         <td class="p-3">
