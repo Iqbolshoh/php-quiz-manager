@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>Test işlaş | PHP Quiz Manager</title>
-    <!-- Tailwind CSS 3 CDN (barqaror versiya) -->
+    <!-- Tailwind CSS 3 CDN (stable version) -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide ikonlar kutubxonasi -->
+    <!-- Lucide icon library -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
     <script>
-        // Tailwind konfiguratsiyasi
+        // Tailwind configuration
         tailwind.config = {
             darkMode: 'class',
             theme: {
@@ -253,15 +253,15 @@
             </div>
         </div>
 
-        <!-- Savol kartasi -->
+        <!-- Question card -->
         <div class="card p-6 md:p-8 mb-6 fade-in">
-            <!-- Savol sarlavhasi -->
+            <!-- Question header -->
             <div class="mb-8">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="badge badge-primary" id="questionNumber">1-savol</span>
                     <span class="badge badge-secondary flex items-center gap-1">
                         <i data-lucide="star" class="w-3 h-3"></i>
-                        <span id="questionBall">10 ball</span>
+                        <span id="questionPoints">10 ball</span>
                     </span>
                 </div>
                 <h2 class="text-xl md:text-2xl font-semibold leading-relaxed" style="color: var(--text-primary);" id="questionText">
@@ -269,9 +269,9 @@
                 </h2>
             </div>
 
-            <!-- Variantlar -->
+            <!-- Answer options -->
             <div class="space-y-3 mb-6" id="variantsContainer">
-                <!-- Dinamik töldiriladi -->
+                <!-- Filled dynamically -->
             </div>
 
             <!-- Status -->
@@ -281,7 +281,7 @@
             </div>
         </div>
 
-        <!-- Navigatsiya -->
+        <!-- Navigation -->
         <div class="flex items-center justify-between gap-3 mb-4 fade-in">
             <button id="prevButton" class="btn-secondary flex items-center gap-2" disabled>
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
@@ -294,12 +294,12 @@
             </button>
         </div>
 
-        <!-- Nuqtalar -->
+        <!-- Progress dots -->
         <div class="flex justify-center gap-2 mb-2" id="dotsIndicator">
-            <!-- Dinamik töldiriladi -->
+            <!-- Filled dynamically -->
         </div>
 
-        <!-- Klaviatura yorliqlari -->
+        <!-- Keyboard shortcuts -->
         <div class="text-center" style="color: var(--text-secondary);">
             <p class="text-xs flex items-center justify-center gap-3">
                 <span class="flex items-center gap-1">
@@ -314,16 +314,16 @@
     </div>
 
     <script>
-        // Lucide ikonlarini ishga tuşiriş
+        // Render Lucide icons
         lucide.createIcons();
 
-        // Global özgaruvçilar
+        // Global state
         let tests = [];
         let currentQuestionIndex = 0;
         let userAnswers = {};
         let isDarkMode = false;
 
-        // Dark mode funksiyasi
+        // Dark mode toggle
         function toggleDarkMode() {
             isDarkMode = !isDarkMode;
             document.documentElement.classList.toggle('dark', isDarkMode);
@@ -340,19 +340,19 @@
             }
         }
 
-        // Saqlangan dark mode holatini tekşiriş
+        // Restore the saved dark mode preference
         if (localStorage.getItem('darkMode') === 'true') {
             isDarkMode = true;
             document.documentElement.classList.add('dark');
         }
         updateDarkModeIcon();
 
-        // tests.json faylini yuklaş
+        // Load questions from tests.json
         async function loadTests() {
             try {
                 const response = await fetch('./data/tests.json');
                 if (!response.ok) {
-                    throw new Error('tests.json yuklab bo\'lmadi');
+                    throw new Error('Could not load tests.json');
                 }
                 tests = await response.json();
 
@@ -365,42 +365,42 @@
                 lucide.createIcons();
 
             } catch (error) {
-                console.error('Xatolik:', error);
-                // Agar tests.json topilmasa, demo test ma'lumotlari
+                console.error('Error:', error);
+                // Fall back to demo questions when tests.json cannot be loaded
                 tests = [{
                         id: 1,
                         question: "2 + 2 * 2 ifodaning qiymati neçaga teng?",
                         variants: ["8", "6", "4", "10"],
                         correctIndex: 1,
-                        ball: 10
+                        points: 10
                     },
                     {
                         id: 2,
                         question: "Özbekistonning poytaxti qaysi şahar?",
                         variants: ["Samarqand", "Buxoro", "Toşkent", "Namangan"],
                         correctIndex: 2,
-                        ball: 5
+                        points: 5
                     },
                     {
                         id: 3,
                         question: "Quyidagilardan qaysi biri dasturlaş tili?",
                         variants: ["HTML", "CSS", "Python", "XML"],
                         correctIndex: 2,
-                        ball: 10
+                        points: 10
                     },
                     {
                         id: 4,
                         question: "Yer Quyosh atrofida neça kunda aylanib çiqadi?",
                         variants: ["30 kun", "365 kun", "180 kun", "24 kun"],
                         correctIndex: 1,
-                        ball: 15
+                        points: 15
                     },
                     {
                         id: 5,
                         question: "3x² + 2x - 5 funksiyaning hosilasini toping",
                         variants: ["6x + 2", "3x² + 2", "6x + 2x", "x² + 2x"],
                         correctIndex: 0,
-                        ball: 20
+                        points: 20
                     }
                 ];
 
@@ -414,7 +414,7 @@
             }
         }
 
-        // Nuqtalar indikatorini yaratiş
+        // Build the progress dots
         function createDotsIndicator() {
             const dotsContainer = document.getElementById('dotsIndicator');
             dotsContainer.innerHTML = '';
@@ -451,7 +451,7 @@
             });
         }
 
-        // Nuqtalarni yangilaş
+        // Refresh the progress dots
         function updateDots() {
             const dots = document.querySelectorAll('#dotsIndicator button[data-index]');
             dots.forEach((dot, index) => {
@@ -473,7 +473,7 @@
             });
         }
 
-        // Savolni render qiliş
+        // Render a question
         function renderQuestion(index) {
             if (index < 0 || index >= tests.length) return;
 
@@ -481,7 +481,7 @@
             const test = tests[index];
 
             document.getElementById('questionNumber').textContent = `${test.id}-savol`;
-            document.getElementById('questionBall').textContent = `${test.ball} ball`;
+            document.getElementById('questionPoints').textContent = `${test.points} ball`;
             document.getElementById('questionText').textContent = test.question;
 
             document.getElementById('questionCounter').textContent = `${index + 1}/${tests.length}`;
@@ -529,11 +529,11 @@
             lucide.createIcons();
         }
 
-        // Variant tanlaş
+        // Select an answer option
         function selectVariant(variantIndex) {
             const test = tests[currentQuestionIndex];
 
-            // Avvalgi tanlovni tozalaş
+            // Clear the previous selection
             const allVariants = document.querySelectorAll('.variant-item');
             allVariants.forEach(v => {
                 v.classList.remove('variant-selected');
@@ -541,7 +541,7 @@
                 if (checkIcon) checkIcon.classList.add('hidden');
             });
 
-            // Yangi tanlov
+            // Apply the new selection
             userAnswers[test.id] = variantIndex;
             updateSelectedVariantUI(variantIndex);
             updateStatusText();
@@ -549,7 +549,7 @@
             lucide.createIcons();
         }
 
-        // Tanlangan variant UI
+        // Highlight the selected option
         function updateSelectedVariantUI(variantIndex) {
             const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
@@ -563,7 +563,7 @@
             }
         }
 
-        // Status matni
+        // Selection status text
         function updateStatusText() {
             const test = tests[currentQuestionIndex];
             const statusDiv = document.getElementById('selectionStatus');
@@ -583,7 +583,7 @@
             lucide.createIcons();
         }
 
-        // Tugmalarni yangilaş
+        // Refresh the navigation buttons
         function updateButtons() {
             const prevButton = document.getElementById('prevButton');
             const nextButton = document.getElementById('nextButton');
@@ -606,7 +606,7 @@
             lucide.createIcons();
         }
 
-        // Keyingi savol
+        // Next question
         function nextQuestion() {
             if (currentQuestionIndex < tests.length - 1) {
                 renderQuestion(currentQuestionIndex + 1);
@@ -615,16 +615,16 @@
             }
         }
 
-        // Oldingi savol
+        // Previous question
         function prevQuestion() {
             if (currentQuestionIndex > 0) {
                 renderQuestion(currentQuestionIndex - 1);
             }
         }
 
-        // Testni yakunlaş
+        // Finish the test and show the results
         function finishTest() {
-            let totalBall = 0;
+            let totalPoints = 0;
             let correctCount = 0;
             let resultsHTML = '';
 
@@ -636,7 +636,7 @@
 
                 if (isCorrect) {
                     correctCount++;
-                    totalBall += test.ball;
+                    totalPoints += test.points;
                 }
 
                 resultsHTML += `
@@ -663,7 +663,7 @@
                                 ` : ''}
                                 <div class="flex items-center gap-1 mt-2">
                                     <i data-lucide="star" class="w-3 h-3" style="color: var(--warning);"></i>
-                                    <span class="text-xs font-medium" style="color: var(--warning);">${test.ball} ball</span>
+                                    <span class="text-xs font-medium" style="color: var(--warning);">${test.points} ball</span>
                                 </div>
                             </div>
                         </div>
@@ -692,7 +692,7 @@
                             <p class="text-sm" style="color: var(--text-secondary);">Töğri javoblar</p>
                         </div>
                         <div class="card p-4 text-center" style="background-color: var(--bg-primary);">
-                            <div class="text-3xl font-bold mb-1" style="color: var(--success);">${totalBall}</div>
+                            <div class="text-3xl font-bold mb-1" style="color: var(--success);">${totalPoints}</div>
                             <p class="text-sm" style="color: var(--text-secondary);">Jami ball</p>
                         </div>
                     </div>
@@ -726,11 +726,11 @@
             lucide.createIcons();
         }
 
-        // Event listenerlar
+        // Event listeners
         document.getElementById('nextButton').addEventListener('click', nextQuestion);
         document.getElementById('prevButton').addEventListener('click', prevQuestion);
 
-        // Klaviatura navigatsiyasi
+        // Keyboard navigation
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight') {
                 e.preventDefault();
@@ -746,7 +746,7 @@
             }
         });
 
-        // Sahifa yuklanganda
+        // On page load
         window.addEventListener('load', () => {
             loadTests();
             lucide.createIcons();

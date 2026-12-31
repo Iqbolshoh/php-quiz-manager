@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     );
 
     $correctIndex = (int) $_POST['correctIndex'];
-    $ball = (int) $_POST['ball'];
+    $points = (int) $_POST['points'];
 
     $file = '../data/tests.json';
 
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'question' => $question,
         'variants' => $variants,
         'correctIndex' => $correctIndex,
-        'ball' => $ball,
+        'points' => $points,
     ];
 
     file_put_contents(
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <input
                 type="number"
-                name="ball"
+                name="points"
                 min="1"
                 value="10"
                 required
