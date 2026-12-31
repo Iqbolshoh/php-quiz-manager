@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Test ishlash | Savol bo'yicha</title>
+    <title>Test işlaş | Savol böyiça</title>
     <!-- Tailwind CSS 3 CDN (barqaror versiya) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide ikonlar kutubxonasi -->
@@ -231,8 +231,8 @@
                         <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold" style="color: var(--text-primary);">Test ishlash</h1>
-                        <p class="text-sm" style="color: var(--text-secondary);">Matematika bo'limi</p>
+                        <h1 class="text-xl font-bold" style="color: var(--text-primary);">Test işlaş</h1>
+                        <p class="text-sm" style="color: var(--text-secondary);">Matematika bölimi</p>
                     </div>
                 </div>
 
@@ -271,13 +271,13 @@
 
             <!-- Variantlar -->
             <div class="space-y-3 mb-6" id="variantsContainer">
-                <!-- Dinamik to'ldiriladi -->
+                <!-- Dinamik töldiriladi -->
             </div>
 
             <!-- Status -->
             <div class="flex items-center justify-center gap-2 text-sm" style="color: var(--text-secondary);" id="selectionStatus">
                 <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
-                <span>Javobni tanlash uchun variant ustiga bosing</span>
+                <span>Javobni tanlaş uçun variant ustiga bosing</span>
             </div>
         </div>
 
@@ -296,7 +296,7 @@
 
         <!-- Nuqtalar -->
         <div class="flex justify-center gap-2 mb-2" id="dotsIndicator">
-            <!-- Dinamik to'ldiriladi -->
+            <!-- Dinamik töldiriladi -->
         </div>
 
         <!-- Klaviatura yorliqlari -->
@@ -314,10 +314,10 @@
     </div>
 
     <script>
-        // Lucide ikonlarini ishga tushirish
+        // Lucide ikonlarini ishga tuşiriş
         lucide.createIcons();
 
-        // Global o'zgaruvchilar
+        // Global özgaruvçilar
         let tests = [];
         let currentQuestionIndex = 0;
         let userAnswers = {};
@@ -340,14 +340,14 @@
             }
         }
 
-        // Saqlangan dark mode holatini tekshirish
+        // Saqlangan dark mode holatini tekşiriş
         if (localStorage.getItem('darkMode') === 'true') {
             isDarkMode = true;
             document.documentElement.classList.add('dark');
         }
         updateDarkModeIcon();
 
-        // tests.json faylini yuklash
+        // tests.json faylini yuklaş
         async function loadTests() {
             try {
                 const response = await fetch('./data/tests.json');
@@ -369,28 +369,28 @@
                 // Agar tests.json topilmasa, demo test ma'lumotlari
                 tests = [{
                         id: 1,
-                        question: "2 + 2 * 2 ifodaning qiymati nechaga teng?",
+                        question: "2 + 2 * 2 ifodaning qiymati neçaga teng?",
                         variants: ["8", "6", "4", "10"],
                         correctIndex: 1,
                         ball: 10
                     },
                     {
                         id: 2,
-                        question: "O'zbekistonning poytaxti qaysi shahar?",
-                        variants: ["Samarqand", "Buxoro", "Toshkent", "Namangan"],
+                        question: "Özbekistonning poytaxti qaysi şahar?",
+                        variants: ["Samarqand", "Buxoro", "Toşkent", "Namangan"],
                         correctIndex: 2,
                         ball: 5
                     },
                     {
                         id: 3,
-                        question: "Quyidagilardan qaysi biri dasturlash tili?",
+                        question: "Quyidagilardan qaysi biri dasturlaş tili?",
                         variants: ["HTML", "CSS", "Python", "XML"],
                         correctIndex: 2,
                         ball: 10
                     },
                     {
                         id: 4,
-                        question: "Yer Quyosh atrofida necha kunda aylanib chiqadi?",
+                        question: "Yer Quyosh atrofida neça kunda aylanib çiqadi?",
                         variants: ["30 kun", "365 kun", "180 kun", "24 kun"],
                         correctIndex: 1,
                         ball: 15
@@ -414,7 +414,7 @@
             }
         }
 
-        // Nuqtalar indikatorini yaratish
+        // Nuqtalar indikatorini yaratiş
         function createDotsIndicator() {
             const dotsContainer = document.getElementById('dotsIndicator');
             dotsContainer.innerHTML = '';
@@ -429,7 +429,7 @@
                 dot.style.cursor = 'pointer';
                 dot.style.transition = 'all 0.2s ease';
                 dot.setAttribute('data-index', index);
-                dot.title = `${index + 1}-savolga o'tish`;
+                dot.title = `${index + 1}-savolga ötiş`;
 
                 dot.addEventListener('click', () => {
                     if (index !== currentQuestionIndex) {
@@ -451,7 +451,7 @@
             });
         }
 
-        // Nuqtalarni yangilash
+        // Nuqtalarni yangilaş
         function updateDots() {
             const dots = document.querySelectorAll('#dotsIndicator button[data-index]');
             dots.forEach((dot, index) => {
@@ -473,7 +473,7 @@
             });
         }
 
-        // Savolni render qilish
+        // Savolni render qiliş
         function renderQuestion(index) {
             if (index < 0 || index >= tests.length) return;
 
@@ -529,11 +529,11 @@
             lucide.createIcons();
         }
 
-        // Variant tanlash
+        // Variant tanlaş
         function selectVariant(variantIndex) {
             const test = tests[currentQuestionIndex];
 
-            // Avvalgi tanlovni tozalash
+            // Avvalgi tanlovni tozalaş
             const allVariants = document.querySelectorAll('.variant-item');
             allVariants.forEach(v => {
                 v.classList.remove('variant-selected');
@@ -577,13 +577,13 @@
             } else {
                 statusDiv.innerHTML = `
                     <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
-                    <span>Javobni tanlash uchun variant ustiga bosing</span>
+                    <span>Javobni tanlaş uçun variant ustiga bosing</span>
                 `;
             }
             lucide.createIcons();
         }
 
-        // Tugmalarni yangilash
+        // Tugmalarni yangilaş
         function updateButtons() {
             const prevButton = document.getElementById('prevButton');
             const nextButton = document.getElementById('nextButton');
@@ -592,7 +592,7 @@
 
             if (currentQuestionIndex === tests.length - 1) {
                 nextButton.innerHTML = `
-                    Yakunlash
+                    Yakunlaş
                     <i data-lucide="check" class="w-5 h-5"></i>
                 `;
                 nextButton.style.background = 'linear-gradient(135deg, #10b981, #059669)';
@@ -622,7 +622,7 @@
             }
         }
 
-        // Testni yakunlash
+        // Testni yakunlaş
         function finishTest() {
             let totalBall = 0;
             let correctCount = 0;
@@ -655,7 +655,7 @@
                                 </p>
                                 ${!isCorrect ? `
                                     <p class="text-sm mb-1">
-                                        <span style="color: var(--text-secondary);">To'g'ri javob:</span>
+                                        <span style="color: var(--text-secondary);">Töğri javob:</span>
                                         <span class="font-medium ml-1" style="color: var(--success);">
                                             ${letters[test.correctIndex]}) ${test.variants[test.correctIndex]}
                                         </span>
@@ -689,7 +689,7 @@
                     <div class="grid grid-cols-2 gap-4 mb-6">
                         <div class="card p-4 text-center" style="background-color: var(--bg-primary);">
                             <div class="text-3xl font-bold mb-1" style="color: var(--primary);">${correctCount}/${tests.length}</div>
-                            <p class="text-sm" style="color: var(--text-secondary);">To'g'ri javoblar</p>
+                            <p class="text-sm" style="color: var(--text-secondary);">Töğri javoblar</p>
                         </div>
                         <div class="card p-4 text-center" style="background-color: var(--bg-primary);">
                             <div class="text-3xl font-bold mb-1" style="color: var(--success);">${totalBall}</div>
@@ -714,7 +714,7 @@
                     <div class="flex gap-3">
                         <button onclick="location.reload()" class="btn-primary flex-1 flex items-center justify-center gap-2">
                             <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-                            Qayta boshlash
+                            Qayta boşlaş
                         </button>
                         <button onclick="window.print()" class="btn-secondary flex items-center justify-center">
                             <i data-lucide="printer" class="w-5 h-5"></i>
