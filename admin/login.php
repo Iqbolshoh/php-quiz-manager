@@ -63,7 +63,7 @@ $userPassword = '12345678';
     <form action="" method="post">
         <input type="text" name="username" placeholder="Username">
         <input type="password" name="password" placeholder="Password">
-        <input type="text" name="raqamcha" placeholder="raqamcha" style="width: 50%;">
+        <input type="text" name="raqamcha" placeholder="Raqamça" style="width: 50%;">
         <p style="font-size: 28px;font-weight: bold;letter-spacing: 8px;transform: rotate(-3deg);user-select: none;-webkit-user-select: none;cursor: default;font-family: monospace; "
             oncopy="return false"
             oncut="return false"
@@ -81,37 +81,37 @@ $userPassword = '12345678';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if (empty($_POST['username'])) {
-        echo "<p style='color:red'>Username maydonini to'ldiring!</p>";
+        echo "<p style='color:red'>Username maydonini töldiring!</p>";
         exit;
     }
 
     if (strlen($_POST['username']) < 3) {
-        echo "<p style='color:red'>Username kamida 3 ta belgidan iborat bo'lishi kerak!</p>";
+        echo "<p style='color:red'>Username kamida 3 ta belgidan iborat bölişi kerak!</p>";
         exit;
     }
 
     if (!preg_match('/^[a-z0-9_]+$/', $_POST['username'])) {
-        echo "<p style='color:red'>Username faqat a-z, 0-9 va _ belgilaridan iborat bo'lishi mumkin!</p>";
+        echo "<p style='color:red'>Username faqat a-z, 0-9 va _ belgilaridan iborat bölişi mumkin!</p>";
         exit;
     }
 
     if (empty($_POST['password'])) {
-        echo "<p style='color:red'>Password maydonini to'ldiring!</p>";
+        echo "<p style='color:red'>Password maydonini töldiring!</p>";
         exit;
     }
 
     if (strlen($_POST['password']) < 8) {
-        echo "<p style='color:red'>Password kamida 8 ta belgidan iborat bo'lishi kerak!</p>";
+        echo "<p style='color:red'>Password kamida 8 ta belgidan iborat bölişi kerak!</p>";
         exit;
     }
 
     if (empty($_POST['raqamcha'])) {
-        echo "<p style='color:red'>Raqamcha maydonini to'ldiring!</p>";
+        echo "<p style='color:red'>Raqamça maydonini töldiring!</p>";
         exit;
     }
 
     if ($_SESSION['raqamcha'] != $_POST['raqamcha']) {
-        echo "<p style='color:red'>Raqamcha xato!</p>";
+        echo "<p style='color:red'>Raqamça xato!</p>";
         exit;
     }
 

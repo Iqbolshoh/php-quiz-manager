@@ -1,7 +1,7 @@
 [
     {
         "id": 5,
-        "question": "HTML ning to'liq nomi nima?",
+        "question": "HTML ning töliq nomi nima?",
         "variants": [
             "Hyper Text Markup Language",
             "High Transfer Markup Language"
@@ -11,7 +11,7 @@
     },
     {
         "id": 6,
-        "question": "Qaysi texnologiya sahifaning dizayni uchun ishlatiladi?",
+        "question": "Qaysi texnologiya sahifaning dizayni uçun işlatiladi?",
         "variants": [
             "CSS",
             "PHP",
@@ -22,7 +22,7 @@
     },
     {
         "id": 7,
-        "question": "JavaScript qayerda ishlashi mumkin?",
+        "question": "JavaScript qayerda işlaşi mumkin?",
         "variants": [
             "Browserda",
             "Serverda (Node.js)",
@@ -45,7 +45,7 @@
     },
     {
         "id": 9,
-        "question": "Qaysi ma'lumotlar bazasidan web loyihalarda ko'p foydalaniladi?",
+        "question": "Qaysi ma'lumotlar bazasidan web loyihalarda köp foydalaniladi?",
         "variants": [
             "MySQL",
             "PostgreSQL",

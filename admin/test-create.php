@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <div class="flex items-center justify-between mb-8">
         <h1 class="text-2xl font-bold">
-            test qo'shish
+            test qöşiş
         </h1>
 
         <a href="test.php"
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
 
                     <i class="fa-solid fa-plus"></i>
-                    Variant qo'shish
+                    Variant qöşiş
 
                 </button>
             </div>
@@ -128,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div>
             <label class="block mb-2 font-medium">
-                To'g'ri javob
+                Töğri javob
             </label>
 
             <select
@@ -161,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg">
 
             <i class="fa-solid fa-floppy-disk"></i>
-            Saqlash
+            Saqlaş
 
         </button>
 
@@ -223,7 +223,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         const rows = document.querySelectorAll('.variant-row');
 
         if (rows.length <= 2) {
-            alert('Kamida 2 ta variant bo‘lishi kerak!');
+            alert('Kamida 2 ta variant bölişi kerak!');
             return;
         }
 

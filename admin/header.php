@@ -60,7 +60,7 @@ if (!isset($_SESSION['logined']) || $_SESSION['logined'] !== true) {
                         <a href="test-create.php"
                             class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800">
                             <i class="fa-solid fa-plus"></i>
-                            test qo'shish
+                            test qöşiş
                         </a>
                     </li>
                 </ul>

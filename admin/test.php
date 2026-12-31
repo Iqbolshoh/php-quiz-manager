@@ -5,7 +5,7 @@
     <?php if (isset($_GET['created'])): ?>
         <div class="mb-6 bg-green-100 border border-green-300 text-green-700 px-4 py-3 rounded-lg">
             <i class="fa-solid fa-circle-check"></i>
-            Quiz muvaffaqiyatli qo'shildi.
+            Quiz muvaffaqiyatli qöşildi.
         </div>
     <?php endif; ?>
 
@@ -19,7 +19,7 @@
     <?php if (isset($_GET['deleted'])): ?>
         <div class="mb-6 bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-lg">
             <i class="fa-solid fa-trash"></i>
-            Quiz muvaffaqiyatli o'chirildi.
+            Quiz muvaffaqiyatli öçirildi.
         </div>
     <?php endif; ?>
 
@@ -33,7 +33,7 @@
         <a href="test-create.php"
             class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
             <i class="fa-solid fa-plus"></i>
-            Quiz qo'shish
+            Quiz qöşiş
         </a>
     </div>
 
@@ -83,7 +83,7 @@
 
                                     <button
                                         type="submit"
-                                        onclick="return confirm('Rostdan ham o‘chirmoqchimisiz?')"
+                                        onclick="return confirm('Rostdan ham öçirmoqçimisiz?')"
                                         class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
