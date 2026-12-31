@@ -317,6 +317,16 @@
         // Render Lucide icons
         lucide.createIcons();
 
+        // Escape text before it is placed into innerHTML
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         // Global state
         let tests = [];
         let currentQuestionIndex = 0;
@@ -355,6 +365,11 @@
                     throw new Error('Could not load tests.json');
                 }
                 tests = await response.json();
+
+                if (!Array.isArray(tests) || tests.length === 0) {
+                    showEmptyState();
+                    return;
+                }
 
                 tests.forEach(test => {
                     userAnswers[test.id] = null;
@@ -412,6 +427,18 @@
                 renderQuestion(0);
                 lucide.createIcons();
             }
+        }
+
+        // Shown when the question list is empty
+        function showEmptyState() {
+            tests = [];
+            document.querySelector('.max-w-2xl').innerHTML = `
+                <div class="card p-8 text-center fade-in">
+                    <i data-lucide="inbox" class="w-10 h-10 mx-auto mb-3" style="color: var(--text-secondary);"></i>
+                    <p class="text-lg font-semibold" style="color: var(--text-primary);">Hozircha savollar yöq.</p>
+                </div>
+            `;
+            lucide.createIcons();
         }
 
         // Build the progress dots
@@ -480,7 +507,7 @@
             currentQuestionIndex = index;
             const test = tests[index];
 
-            document.getElementById('questionNumber').textContent = `${test.id}-savol`;
+            document.getElementById('questionNumber').textContent = `${index + 1}-savol`;
             document.getElementById('questionPoints').textContent = `${test.points} ball`;
             document.getElementById('questionText').textContent = test.question;
 
@@ -510,7 +537,7 @@
                     <div class="icon-wrapper">
                         ${letters[vIndex]}
                     </div>
-                    <span class="font-medium text-lg flex-1" style="color: var(--text-primary);">${variant}</span>
+                    <span class="font-medium text-lg flex-1" style="color: var(--text-primary);">${escapeHtml(variant)}</span>
                     <span class="hidden" id="check-${letters[vIndex]}" style="color: var(--primary);">
                         <i data-lucide="check-circle" class="w-6 h-6"></i>
                     </span>
@@ -608,6 +635,7 @@
 
         // Next question
         function nextQuestion() {
+            if (tests.length === 0) return;
             if (currentQuestionIndex < tests.length - 1) {
                 renderQuestion(currentQuestionIndex + 1);
             } else {
@@ -646,18 +674,18 @@
                                 <i data-lucide="${isCorrect ? 'check-circle' : 'x-circle'}" class="w-5 h-5" style="color: ${isCorrect ? 'var(--success)' : 'var(--error)'};"></i>
                             </div>
                             <div class="flex-1">
-                                <p class="font-semibold mb-2" style="color: var(--text-primary);">${index + 1}. ${test.question}</p>
+                                <p class="font-semibold mb-2" style="color: var(--text-primary);">${index + 1}. ${escapeHtml(test.question)}</p>
                                 <p class="text-sm mb-1">
                                     <span style="color: var(--text-secondary);">Javobingiz:</span>
                                     <span class="font-medium ml-1" style="color: ${isCorrect ? 'var(--success)' : 'var(--error)'};">
-                                        ${userAnswer !== null ? letters[userAnswer] + ') ' + test.variants[userAnswer] : 'Belgilanmagan'}
+                                        ${userAnswer !== null ? letters[userAnswer] + ') ' + escapeHtml(test.variants[userAnswer]) : 'Belgilanmagan'}
                                     </span>
                                 </p>
                                 ${!isCorrect ? `
                                     <p class="text-sm mb-1">
                                         <span style="color: var(--text-secondary);">Töğri javob:</span>
                                         <span class="font-medium ml-1" style="color: var(--success);">
-                                            ${letters[test.correctIndex]}) ${test.variants[test.correctIndex]}
+                                            ${letters[test.correctIndex]}) ${escapeHtml(test.variants[test.correctIndex])}
                                         </span>
                                     </p>
                                 ` : ''}

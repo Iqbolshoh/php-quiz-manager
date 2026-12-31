@@ -24,7 +24,7 @@
     <?php endif; ?>
 
     <?php
-    $tests = json_decode(file_get_contents('../data/tests.json'), true);
+    $tests = load_tests();
     ?>
 
     <div class="flex items-center justify-between mb-6">
@@ -51,11 +51,17 @@
 
             <tbody>
 
+                <?php if (!$tests): ?>
+                    <tr class="border-t">
+                        <td colspan="5" class="p-6 text-center text-slate-500">Hozircha savollar yöq.</td>
+                    </tr>
+                <?php endif; ?>
+
                 <?php foreach ($tests as $test): ?>
                     <tr class="border-t hover:bg-slate-50">
 
                         <td class="p-3">
-                            <?= $test['id'] ?>
+                            <?= (int) $test['id'] ?>
                         </td>
 
                         <td class="p-3">
@@ -67,19 +73,20 @@
                         </td>
 
                         <td class="p-3 text-center">
-                            <?= $test['points'] ?>
+                            <?= (int) $test['points'] ?>
                         </td>
 
                         <td class="p-3">
                             <div class="flex justify-center gap-2">
 
-                                <a href="test-edit.php?id=<?= $test['id'] ?>"
+                                <a href="test-edit.php?id=<?= (int) $test['id'] ?>"
                                     class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-2 rounded-lg">
                                     <i class="fa-solid fa-pen"></i>
                                 </a>
 
                                 <form action="test-delete.php" method="POST" class="inline">
-                                    <input type="hidden" name="id" value="<?= $test['id'] ?>">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="id" value="<?= (int) $test['id'] ?>">
 
                                     <button
                                         type="submit"

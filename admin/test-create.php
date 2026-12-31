@@ -1,48 +1,49 @@
-<?php include './header.php' ?>
-
 <?php
+require_once __DIR__ . '/bootstrap.php';
+
+require_login();
+
+$errors = [];
+$form = [
+    'question' => '',
+    'variants' => ['', ''],
+    'correctIndex' => 0,
+    'points' => 10,
+];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verify_csrf();
 
-    $question = trim($_POST['question']);
+    $data = validate_test_input($_POST, $errors);
 
-    $variants = array_values(
-        array_filter(
-            array_map('trim', $_POST['variants'])
-        )
-    );
+    if (!$errors) {
+        $tests = load_tests();
 
-    $correctIndex = (int) $_POST['correctIndex'];
-    $points = (int) $_POST['points'];
+        $newId = empty($tests)
+            ? 1
+            : max(array_column($tests, 'id')) + 1;
 
-    $file = '../data/tests.json';
+        $tests[] = ['id' => $newId] + $data;
 
-    $tests = json_decode(file_get_contents($file), true) ?? [];
+        save_tests($tests);
 
-    $newId = empty($tests)
-        ? 1
-        : max(array_column($tests, 'id')) + 1;
+        header('Location: test.php?created=1');
+        exit;
+    }
 
-    $tests[] = [
-        'id' => $newId,
-        'question' => $question,
-        'variants' => $variants,
-        'correctIndex' => $correctIndex,
-        'points' => $points,
+    // Show the submitted values again next to the errors.
+    $form = [
+        'question' => (string) ($_POST['question'] ?? ''),
+        'variants' => array_values(array_map('strval', (array) ($_POST['variants'] ?? []))) ?: ['', ''],
+        'correctIndex' => (int) ($_POST['correctIndex'] ?? 0),
+        'points' => (string) ($_POST['points'] ?? ''),
     ];
-
-    file_put_contents(
-        $file,
-        json_encode(
-            $tests,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
-        )
-    );
-
-    header('Location: test.php?created=1');
-    exit;
+    while (count($form['variants']) < 2) {
+        $form['variants'][] = '';
+    }
 }
 
+include './header.php';
 ?>
 
 <div class="bg-white rounded-2xl shadow-sm p-8">
@@ -58,7 +59,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </a>
     </div>
 
+    <?php if ($errors): ?>
+        <div class="mb-6 bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-lg">
+            <?php foreach ($errors as $error): ?>
+                <p><i class="fa-solid fa-circle-exclamation"></i> <?= htmlspecialchars($error) ?></p>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
     <form method="POST" class="space-y-6">
+        <?= csrf_field() ?>
 
         <div>
             <label class="block mb-2 font-medium">
@@ -69,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 name="question"
                 rows="4"
                 required
-                class="w-full border rounded-lg p-3"></textarea>
+                class="w-full border rounded-lg p-3"><?= htmlspecialchars($form['question']) ?></textarea>
         </div>
 
         <div>
@@ -92,35 +102,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div id="variants-container">
 
-                <div class="variant-row flex gap-2 mb-3">
-                    <input
-                        type="text"
-                        name="variants[]"
-                        required
-                        class="flex-1 border rounded-lg p-3">
+                <?php foreach ($form['variants'] as $variant): ?>
+                    <div class="variant-row flex gap-2 mb-3">
+                        <input
+                            type="text"
+                            name="variants[]"
+                            value="<?= htmlspecialchars($variant) ?>"
+                            required
+                            class="flex-1 border rounded-lg p-3">
 
-                    <button
-                        type="button"
-                        onclick="removeVariant(this)"
-                        class="bg-red-600 hover:bg-red-700 text-white px-4 rounded-lg">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-                </div>
-
-                <div class="variant-row flex gap-2 mb-3">
-                    <input
-                        type="text"
-                        name="variants[]"
-                        required
-                        class="flex-1 border rounded-lg p-3">
-
-                    <button
-                        type="button"
-                        onclick="removeVariant(this)"
-                        class="bg-red-600 hover:bg-red-700 text-white px-4 rounded-lg">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-                </div>
+                        <button
+                            type="button"
+                            onclick="removeVariant(this)"
+                            class="bg-red-600 hover:bg-red-700 text-white px-4 rounded-lg">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                <?php endforeach; ?>
 
             </div>
 
@@ -136,8 +134,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 name="correctIndex"
                 class="w-full border rounded-lg p-3">
 
-                <option value="0">Variant 1</option>
-                <option value="1">Variant 2</option>
+                <?php foreach ($form['variants'] as $i => $variant): ?>
+                    <option value="<?= $i ?>" <?= $form['correctIndex'] === $i ? 'selected' : '' ?>>
+                        Variant <?= $i + 1 ?>
+                    </option>
+                <?php endforeach; ?>
 
             </select>
         </div>
@@ -151,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 type="number"
                 name="points"
                 min="1"
-                value="10"
+                value="<?= htmlspecialchars((string) $form['points']) ?>"
                 required
                 class="w-full border rounded-lg p-3">
         </div>
@@ -175,6 +176,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         const rows = document.querySelectorAll('.variant-row');
         const select = document.getElementById('correctIndex');
 
+        const selected = select.value;
+
         select.innerHTML = '';
 
         rows.forEach((row, index) => {
@@ -183,6 +186,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             option.value = index;
             option.textContent = `Variant ${index + 1}`;
+
+            if (selected == index) {
+                option.selected = true;
+            }
 
             select.appendChild(option);
 
