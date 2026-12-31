@@ -1,10 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/bootstrap.php';
 
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
-    header("Location: login.php");
-    exit;
-}
+require_login();
 ?>
 
 <!DOCTYPE html>
@@ -25,10 +22,10 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
 
 <body class="bg-slate-100">
 
-    <div class="flex min-h-screen">
+    <div class="flex flex-col md:flex-row min-h-screen">
 
         <!-- Sidebar -->
-        <aside class="w-72 bg-slate-900 text-white shadow-xl">
+        <aside class="w-full md:w-72 bg-slate-900 text-white shadow-xl">
 
             <div class="p-6 border-b border-slate-700">
                 <h2 class="text-2xl font-bold flex items-center gap-3">
@@ -63,16 +60,24 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
                             test qöşiş
                         </a>
                     </li>
+
+                    <li>
+                        <a href="logout.php"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 text-red-300">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Çiqiş
+                        </a>
+                    </li>
                 </ul>
             </nav>
 
         </aside>
 
         <!-- Right Side -->
-        <div class="flex-1 flex flex-col">
+        <div class="flex-1 flex flex-col min-w-0">
 
             <!-- Navbar -->
-            <header class="h-16 bg-white border-b flex items-center justify-between px-8">
+            <header class="h-16 bg-white border-b flex items-center justify-between px-4 md:px-8">
 
                 <div>
                     <h1 class="font-semibold text-lg">
@@ -104,4 +109,4 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
             </header>
 
             <!-- Content -->
-            <main class="flex-1 p-8">
+            <main class="flex-1 p-4 md:p-8">

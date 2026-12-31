@@ -1,58 +1,61 @@
-<?php include './header.php' ?>
-
 <?php
+require_once __DIR__ . '/bootstrap.php';
 
-$testId = $_GET['id'] ?? null;
+require_login();
 
-$tests = json_decode(file_get_contents('../data/tests.json'), true);
+$testId = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
+
+$tests = load_tests();
 
 $editTest = null;
+$editIndex = null;
 
-foreach ($tests as $test) {
-    if ($test['id'] == $testId) {
+foreach ($tests as $index => $test) {
+    if ($testId !== false && (int) $test['id'] === $testId) {
         $editTest = $test;
+        $editIndex = $index;
         break;
     }
 }
 
 if (!$editTest) {
-    die('Quiz topilmadi!');
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $question = trim($_POST['question']);
-    $variants = array_map('trim', $_POST['variants']);
-    $correctIndex = (int) $_POST['correctIndex'];
-    $points = (int) $_POST['points'];
-
-    foreach ($tests as $index => $test) {
-
-        if ($test['id'] == $testId) {
-
-            $tests[$index] = [
-                'id' => $test['id'],
-                'question' => $question,
-                'variants' => $variants,
-                'correctIndex' => $correctIndex,
-                'points' => $points
-            ];
-
-            break;
-        }
-    }
-
-    file_put_contents(
-        '../data/tests.json',
-        json_encode(
-            $tests,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
-        )
-    );
-
-    header('Location: test.php?updated=1');
+    http_response_code(404);
+    include './header.php';
+    echo '<div class="bg-white rounded-2xl shadow-sm p-8">'
+        . '<p class="text-lg">Quiz topilmadi!</p>'
+        . '<a href="test.php" class="inline-block mt-4 bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg">Orqaga</a>'
+        . '</div>';
+    include './footer.php';
     exit;
 }
+
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verify_csrf();
+
+    $data = validate_test_input($_POST, $errors);
+
+    if (!$errors) {
+        $tests[$editIndex] = ['id' => $editTest['id']] + $data;
+
+        save_tests($tests);
+
+        header('Location: test.php?updated=1');
+        exit;
+    }
+
+    // Show the submitted values again next to the errors.
+    $editTest['question'] = (string) ($_POST['question'] ?? '');
+    $editTest['variants'] = array_values(array_map('strval', (array) ($_POST['variants'] ?? [])));
+    while (count($editTest['variants']) < 2) {
+        $editTest['variants'][] = '';
+    }
+    $editTest['correctIndex'] = (int) ($_POST['correctIndex'] ?? 0);
+    $editTest['points'] = (string) ($_POST['points'] ?? '');
+}
+
+include './header.php';
 ?>
 
 <div class="bg-white rounded-2xl shadow-sm p-8">
@@ -62,13 +65,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Quizni tahrirlaş
         </h1>
 
-        <a href="quiz.php"
+        <a href="test.php"
             class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg">
             Orqaga
         </a>
     </div>
 
+    <?php if ($errors): ?>
+        <div class="mb-6 bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-lg">
+            <?php foreach ($errors as $error): ?>
+                <p><i class="fa-solid fa-circle-exclamation"></i> <?= htmlspecialchars($error) ?></p>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
     <form action="" method="POST" class="space-y-6">
+        <?= csrf_field() ?>
 
         <input type="hidden" name="id" value="<?= $editTest['id'] ?>">
 
@@ -146,7 +158,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <option
                         value="<?= $i ?>"
-                        <?= $editTest['correctIndex'] == $i ? 'selected' : '' ?>>
+                        <?= (int) $editTest['correctIndex'] === $i ? 'selected' : '' ?>>
                         Variant <?= $i + 1 ?>
                     </option>
 
@@ -167,7 +179,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 type="number"
                 name="points"
                 min="1"
-                value="<?= $editTest['points'] ?>"
+                value="<?= htmlspecialchars((string) $editTest['points']) ?>"
+                required
                 class="w-full border rounded-lg p-3">
 
         </div>
